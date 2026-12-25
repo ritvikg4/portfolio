@@ -88,6 +88,57 @@
   text-decoration: underline;
 }
 
+/* The first few projects on the home page get a taller row with a preview. */
+.projectList .previewRow {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 8px 0;
+}
+
+.projectList .previewRow:hover {
+  text-decoration: none;
+}
+
+.previewText {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.previewTitle {
+  font-size: 1rem;
+}
+
+.previewRow:hover .previewTitle {
+  text-decoration: underline;
+}
+
+.previewBlurb {
+  font-size: .9rem;
+  line-height: 1.45;
+  color: #908d87;
+}
+
+.previewImage {
+  flex: none;
+  width: 136px;
+  height: auto;
+  border-radius: 6px;
+}
+
+@media (max-width: 600px) {
+  .projectList .previewRow {
+    gap: 16px;
+    padding: 8px 0;
+  }
+
+  .previewImage {
+    width: 108px;
+  }
+}
+
 .postList {
   list-style: none;
   padding: 0;

@@ -33,11 +33,21 @@ export default function Home({ allPostsData, allProjectsData }) {
           <div className={utilStyles.rule}></div>
         </div>
         <ul className={utilStyles.projectList}>
-          {(allProjectsData || []).slice(0, 5).map(({ id, title }) => (
+          {(allProjectsData || []).slice(0, 5).map(({ id, title, blurb, preview }) => (
             <li key={id}>
-              <Link href={`/projects/${id}`}>
-                {title}
-              </Link>
+              {preview ? (
+                <Link href={`/projects/${id}`} className={utilStyles.previewRow}>
+                  <span className={utilStyles.previewText}>
+                    <span className={utilStyles.previewTitle}>{title}</span>
+                    <span className={utilStyles.previewBlurb}>{blurb}</span>
+                  </span>
+                  <img className={utilStyles.previewImage} src={preview} width={560} height={315} alt="" />
+                </Link>
+              ) : (
+                <Link href={`/projects/${id}`}>
+                  {title}
+                </Link>
+              )}
             </li>
           ))}
         </ul>
