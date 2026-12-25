@@ -5,6 +5,7 @@ import SpinViewer from '../../components/dash/SpinViewer';
 import BoardMap from '../../components/dash/BoardMap';
 import TelemetryPath from '../../components/dash/TelemetryPath';
 import Cockpit from '../../components/dash/Cockpit';
+import { PairExplorer, Stackup } from '../../components/dash/Impedance';
 import LayerViewer from '../../components/dash/LayerViewer';
 import SheetViewer from '../../components/dash/SheetViewer';
 import utilStyles from '../../styles/utils.module.css';
@@ -71,6 +72,13 @@ export default function Dashboard() {
           Nothing about this outline is a rectangle. The toggle switches sit at an angle along the left edge, the middle is cut away underneath, and four large holes go right through. Everything else had to fit in what was left, on both sides.
         </p>
         <LayerViewer notes={COPPER} />
+
+        <h2 className={utilStyles.headingLg}>Impedance-matched pairs</h2>
+        <p>
+          CAN, USB and the display all send each signal down two traces at once, one the mirror image of the other. If the impedance of that pair doesn’t match what it plugs into, part of the signal bounces back. The layer stackup fixes the distance to the copper plane underneath, so trace width and spacing do the rest.
+        </p>
+        <Stackup />
+        <PairExplorer />
 
         <h2 className={utilStyles.headingLg}>Read the schematics</h2>
         <p>
