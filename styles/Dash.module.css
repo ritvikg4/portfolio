@@ -244,12 +244,68 @@
   fill: #ece6d6;
 }
 
-.route {
+.endPart {
   fill: none;
-  stroke: #ffbe28;
-  stroke-width: .75;
+  stroke: #1c1b19;
+  stroke-width: .5;
+}
+
+.endName {
+  font-size: 4.6px;
+  font-weight: 600;
+  fill: #1c1b19;
+  stroke: #fff;
+  stroke-width: 1.4px;
+  paint-order: stroke;
+}
+
+.key {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 .5rem;
+  margin: .4rem 0 0;
+  font-size: .85rem;
+  color: #5a5752;
+}
+
+.key i {
+  width: 20px;
+  height: 3px;
+  background: #d9480f;
+}
+
+.key .keyBack {
+  margin-left: .8rem;
+  background: #7048b0;
+}
+
+.key span {
+  margin-left: .8rem;
+}
+
+@media (max-width: 600px) {
+  .endName {
+    font-size: 8px;
+    stroke-width: 2px;
+  }
+
+  .key span {
+    margin-left: 0;
+  }
+}
+
+.route,
+.routeBack {
+  fill: none;
+  stroke: #d9480f;
+  stroke-width: .7;
   stroke-linecap: round;
   stroke-linejoin: round;
+}
+
+.routeBack {
+  stroke: #7048b0;
 }
 
 .pairText {

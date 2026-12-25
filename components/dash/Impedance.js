@@ -44,9 +44,9 @@ export function Stackup() {
 }
 
 const PAIRS = {
-  can: { t: 'CAN', z: 120, w: .104, x: 'All three CAN buses are routed at 120 Ω to match the car’s twisted-pair cable. The longest pair runs 72 mm across the back of the board.' },
-  dsi: { t: 'Display', z: 100, w: .19, x: 'The screen link is MIPI DSI: one clock pair and two data pairs at 100 Ω, running side by side from the compute module to the ribbon connector.' },
-  usb: { t: 'USB', z: 90, w: .254, x: 'USB is specified at 90 Ω. One pair goes to the HaLow radio and the other to the USB-C port.' },
+  can: { parts: ['J5', 'IC1', 'IC3', 'U12'], ends: [['Car connector', 47.8, 68.6], ['Transceivers', 98, 20]], t: 'CAN', z: 120, w: .104, x: 'All three CAN buses are routed at 120 Ω to match the car’s twisted-pair cable. The longest pair runs 72 mm across the back of the board.' },
+  dsi: { parts: ['U3', 'J2'], ends: [['Compute module', 173.6, 10], ['Ribbon', 223, 28]], t: 'Display', z: 100, w: .19, x: 'The screen link is MIPI DSI: one clock pair and two data pairs at 100 Ω, running side by side from the compute module to the ribbon connector.' },
+  usb: { parts: ['U18', 'U3', 'J3'], ends: [['HaLow radio', 134, 38], ['Compute module', 173.6, 10], ['USB-C', 224, 66]], t: 'USB', z: 90, w: .254, x: 'USB is specified at 90 Ω. One pair goes to the HaLow radio and the other to the USB-C port.' },
 };
 const GAP = .127, S = 700, CX = 420, GND = 294;
 
@@ -85,17 +85,16 @@ export function PairExplorer() {
         </div>
       </div>
       <p className={d.pairText} aria-live="polite">{p.x}</p>
-      {['T', 'B'].map((side) => (
-        <div className={d.side} key={side}>
-          <span>{side === 'T' ? 'Front' : 'Back'}</span>
-          <div className={d.board}>
-            <img className={d.photo} src={`/images/dash/${side === 'T' ? 'front' : 'back'}.webp`} width={2178} height={595} alt={`${p.t} traces on the ${side === 'T' ? 'front' : 'back'} of the board`} />
-            <svg viewBox="0 0 269.64 73.7" aria-hidden="true">
-              <path d={DATA[pick][side]} className={d.route} transform={side === 'B' ? 'translate(269.64 0) scale(-1 1)' : undefined} />
-            </svg>
-          </div>
-        </div>
-      ))}
+      <div className={d.board}>
+        <img className={d.photo} src="/images/dash/wire.svg" width={2716} height={757} alt={`Outline drawing of the board with the ${p.t} traces picked out`} />
+        <svg viewBox="-1 -1 271.64 75.7" aria-hidden="true">
+          {p.parts.map((r) => <path key={r} d={DATA.parts[r]} className={d.endPart} />)}
+          <path d={DATA[pick].T} className={d.route} />
+          <path d={DATA[pick].B} className={d.routeBack} />
+          {p.ends.map(([t, x, y]) => <text key={t} x={x} y={y} textAnchor="middle" className={d.endName}>{t}</text>)}
+        </svg>
+      </div>
+      <p className={d.key}><i />Front traces<i className={d.keyBack} />Back traces<span>Dashed parts are on the back.</span></p>
       <div className={d.section}>
         <canvas ref={canvas} width={360} height={126} aria-hidden="true" />
         <svg viewBox="0 0 840 312" role="img" aria-label={`Cross-section of a pair with ${w.toFixed(2)} mm traces above the copper plane, about ${Math.round(z)} ohms.`}>
