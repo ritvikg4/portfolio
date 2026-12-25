@@ -35,7 +35,7 @@ export default function Home({ allPostsData, allProjectsData }) {
         <ul className={utilStyles.projectList}>
           {(allProjectsData || []).slice(0, 5).map(({ id, title, blurb, preview }) => (
             <li key={id}>
-              {preview ? (
+              {blurb ? (
                 <Link href={`/projects/${id}`} className={utilStyles.previewRow}>
                   <span className={utilStyles.previewText}>
                     <span className={utilStyles.previewTitle}>{title}</span>

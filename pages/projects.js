@@ -33,10 +33,11 @@ export default function Projects() {
         <h2 className={utilStyles.headingXl}>Projects</h2>
         <input type="text" id="projectInput" className={utilStyles.searchBar} onKeyUp={() => search()} placeholder="Search projects..." />
         <ul className={utilStyles.projectList} id="projectList">
-          {allProjectsData.map(({ id, title }) => (
+          {allProjectsData.map(({ id, title, preview }) => (
             <li key={id}>
               <Link href={`/projects/${id}`}>
                 {title}
+                {preview && <img className={utilStyles.hoverPreview} src={preview} width={560} height={315} loading="lazy" alt="" />}
               </Link>
             </li>
           ))}

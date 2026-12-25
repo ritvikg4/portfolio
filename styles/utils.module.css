@@ -88,6 +88,39 @@
   text-decoration: underline;
 }
 
+/* On the projects page, pointing at a row shows its image on the right. */
+.projectList li {
+  position: relative;
+}
+
+.hoverPreview {
+  display: none;
+}
+
+@media (hover: hover) and (min-width: 601px) {
+  .hoverPreview {
+    display: block;
+    position: absolute;
+    top: 6px;
+    right: 0;
+    z-index: 1;
+    width: 280px;
+    height: auto;
+    background: #faf9f7;
+    border-radius: 6px;
+    visibility: hidden;
+    opacity: 0;
+    transition: opacity .15s;
+    pointer-events: none;
+  }
+
+  .projectList a:hover .hoverPreview,
+  .projectList a:focus-visible .hoverPreview {
+    visibility: visible;
+    opacity: 1;
+  }
+}
+
 /* The first few projects on the home page get a taller row with a preview. */
 .projectList .previewRow {
   display: flex;
