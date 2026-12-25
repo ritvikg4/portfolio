@@ -24,7 +24,7 @@ export async function getStaticPaths() {
 
 export default function Post({ postData }) {
     return (
-      <Layout>
+      <Layout meta={{ title: postData.title, description: postData.excerpt, ...(postData.image && { image: postData.image }) }}>
         <Head>
           <title>{postData.title}</title>
         </Head>
